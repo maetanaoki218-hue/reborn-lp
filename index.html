@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REBORN｜AGA薄毛改善プログラム【先着5名モニター募集中】</title>
+<style>
+:root{
+  --gold:#C9A84C;
+  --gold-light:#E5C96A;
+  --red:#C0392B;
+  --red-bright:#E74C3C;
+  --dark:#080808;
+  --dark2:#0f0f0f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--dark);
+  color:#fff;
+  font-family:'Hiragino Sans','Yu Gothic','Meiryo',sans-serif;
+  overflow-x:hidden;
+}
+
+/* ── STICKY BAR ── */
+.sticky-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:9999;
+  background:linear-gradient(90deg,#7B0000,#C0392B);
+  padding:10px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  box-shadow:0 -4px 20px rgba(0,0,0,.7);
+}
+.sticky-left{font-size:12px;color:rgba(255,255,255,.9);line-height:1.3}
+.sticky-left strong{font-size:14px;color:#FFD700;display:block}
+.sticky-btn{
+  background:linear-gradient(135deg,#FFD700,#FFA500);
+  color:#000;font-weight:900;font-size:13px;
+  padding:10px 20px;border-radius:30px;text-decoration:none;
+  white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:5px;
+  box-shadow:0 4px 15px rgba(255,200,0,.4);
+}
+.sticky-timer{font-size:11px;color:#FFD700;font-weight:700;flex-shrink:0}
+
+/* ── TOP BAR ── */
+.topbar{
+  background:linear-gradient(90deg,#7B0000,#A00000,#7B0000);
+  text-align:center;padding:10px 16px;
+  font-size:13px;font-weight:700;letter-spacing:.05em;
+  border-bottom:2px solid var(--gold);
+}
+.topbar .gold{color:#FFD700}
+.cd{
+  display:inline-flex;align-items:center;gap:4px;margin-left:10px;
+  background:rgba(0,0,0,.3);padding:2px 10px;border-radius:4px;
+  font-size:14px;color:#FFD700;font-weight:900;
+}
+
+/* ── SLIDE IMAGES ── */
+.slide{width:100%;display:block}
+.slide-wrap{
+  width:100%;max-width:1440px;margin:0 auto;
+  line-height:0; /* remove bottom gap */
+}
+.slide-wrap img{width:100%;display:block}
+
+/* ── CTA BLOCKS ── */
+.cta-block{
+  background:linear-gradient(135deg,#0a0703,#160f04);
+  padding:40px 20px;text-align:center;
+  border-top:1px solid rgba(201,168,76,.3);
+  border-bottom:1px solid rgba(201,168,76,.3);
+}
+.cta-block.red-bg{
+  background:linear-gradient(135deg,#1a0000,#300000);
+  border-color:rgba(192,57,43,.4);
+}
+.cta-scarcity{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,#8B0000,#C0392B);
+  border-radius:4px;padding:7px 18px;
+  font-size:13px;font-weight:900;color:#fff;
+  margin-bottom:14px;
+}
+.cta-scarcity .dot{
+  width:8px;height:8px;border-radius:50%;background:#FF5555;
+  animation:blink 1s infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.cta-block p{font-size:14px;color:rgba(255,255,255,.8);margin-bottom:6px}
+.cta-block .price{
+  font-size:48px;font-weight:900;color:var(--gold);line-height:1;
+  margin-bottom:20px;
+}
+.cta-block .price small{font-size:18px}
+.cta-block .price .before{
+  font-size:16px;text-decoration:line-through;color:#777;
+  display:block;margin-bottom:2px;
+}
+.btn-primary{
+  display:inline-flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--red),#900);
+  color:#fff;font-weight:900;font-size:18px;
+  padding:18px 48px;border-radius:4px;text-decoration:none;
+  letter-spacing:.03em;max-width:500px;width:100%;
+  box-shadow:0 8px 30px rgba(192,57,43,.45);
+  position:relative;overflow:hidden;transition:transform .2s;
+}
+.btn-primary::before{
+  content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);
+  animation:shimmer 2.5s infinite;
+}
+@keyframes shimmer{to{left:100%}}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-sub{font-size:11px;font-weight:400;opacity:.85;margin-top:3px}
+.trust-row{
+  display:flex;justify-content:center;gap:20px;
+  margin-top:12px;flex-wrap:wrap;font-size:12px;color:#aaa;
+}
+.trust-row span{display:flex;align-items:center;gap:4px}
+
+/* ── SECTION DIVIDER ── */
+.divider{
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:.3;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  .sticky-bar{flex-wrap:wrap}
+  .sticky-timer{width:100%;text-align:center}
+  .cta-block .price{font-size:36px}
+  .btn-primary{font-size:16px;padding:16px 24px}
+}
+</style>
+</head>
+<body>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar">
+  <div class="sticky-left">
+    <strong>🔥 先着5名 残り<span id="s-slots">2</span>枠</strong>
+    薬代¥14,000/月のみ・全サポート無料
+  </div>
+  <a href="#apply" class="sticky-btn">📅 今すぐ無料予約 →</a>
+  <div class="sticky-timer" id="s-cd">⏱ --:--:--</div>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span class="gold">【期間限定】</span>
+  無料モニター募集中 — 薬代<span class="gold">¥14,000/月</span>のみでフルプログラム参加可能
+  <span class="cd" id="t-cd">⏱ --:--:--</span>
+</div>
+
+<!-- ① HERO -->
+<div class="slide-wrap">
+  <img src="images/img_31.jpg" alt="REBORN 薄毛改善プログラム">
+</div>
+
+<!-- CTA #1 -->
+<div class="cta-block">
+  <div class="cta-scarcity">
+    <div class="dot"></div>
+    先着<strong style="color:#FFD700;font-size:16px;margin:0 3px">5名様</strong>限定 ／ 残り<strong style="color:#FFD700;font-size:16px" id="hero-slots">2</strong>枠
+  </div>
+  <div class="price">
+    <span class="before">通常 ¥33,000/月</span>
+    ¥14,000<small>/月</small>
+  </div>
+  <a href="#apply" class="btn-primary">
+    📅 無料カウンセリングを予約する →
+    <span class="btn-sub">簡単30秒で予約完了・無理な勧誘なし</span>
+  </a>
+  <div class="trust-row">
+    <span>💻 オンライン相談可能</span>
+    <span>🛡 全額返金保証</span>
+    <span>🚫 無理な勧誘なし</span>
+    <span>🔒 完全予約制</span>
+  </div>
+</div>
+
+<!-- ② 問題提起 -->
+<div class="slide-wrap">
+  <img src="images/img_36.jpg" alt="その薄毛、放置していませんか？">
+</div>
+
+<!-- ③ AGA実態 -->
+<div class="slide-wrap">
+  <img src="images/img_41.jpg" alt="日本の薄毛・AGAの実態">
+</div>
+
+<!-- ④ リスク -->
+<div class="slide-wrap">
+  <img src="images/img_46.jpg" alt="また今度が取り返しのつかない未来を作る">
+</div>
+
+<!-- CTA #2 (Loss aversion) -->
+<div class="cta-block red-bg">
+  <p style="color:#FF8888;font-size:15px;font-weight:700;margin-bottom:16px">
+    ⚠ 「まだ大丈夫」と思っている今この瞬間、毛包は死滅しています。<br>
+    <span style="font-size:13px;font-weight:400;color:#ccc">放置2年後 = <strong style="color:#E74C3C">-62%毛量減少</strong> / REBORN2年後 = <strong style="color:#2ECC71">+25%毛量増加</strong></span>
+  </p>
+  <a href="#apply" class="btn-primary" style="background:linear-gradient(135deg,#C0392B,#7B0000)">
+    📅 今すぐ無料カウンセリングを予約する →
+    <span class="btn-sub">先着5名・残り僅か</span>
+  </a>
+</div>
+
+<!-- ⑤ DHTメカニズム -->
+<div class="slide-wrap">
+  <img src="images/img_52.jpg" alt="薄毛の根本原因 DHTメカニズム">
+</div>
+
+<!-- ⑥ 早期治療 -->
+<div class="slide-wrap">
+  <img src="images/img_57.jpg" alt="早期治療開始の圧倒的な優位性">
+</div>
+
+<!-- ⑦ 臨床効果データ -->
+<div class="slide-wrap">
+  <img src="images/img_64.jpg" alt="医療成分の臨床効果データ">
+</div>
+
+<!-- ⑧ 放置 vs REBORN -->
+<div class="slide-wrap">
+  <img src="images/img_68.jpg" alt="放置 vs REBORN 2年間の毛量変化">
+</div>
+
+<!-- ⑨ REBORNとは -->
+<div class="slide-wrap">
+  <img src="images/img_73.jpg" alt="REBORNとは何か">
+</div>
+
+<!-- ⑩ 比較表 -->
+<div class="slide-wrap">
+  <img src="images/img_78.jpg" alt="他の選択肢との徹底比較">
+</div>
+
+<!-- CTA #3 (Mid) -->
+<div class="cta-block">
+  <p>医師監修プログラムを<strong style="color:#fff">薬代¥14,000/月のみ</strong>でお試しいただけます</p>
+  <div class="price">
+    <span class="before">通常 ¥33,000/月</span>
+    ¥14,000<small>/月</small>
+  </div>
+  <a href="#apply" class="btn-primary">
+    📅 無料カウンセリングを予約する →
+    <span class="btn-sub">簡単30秒・オンライン対応・無理な勧誘なし</span>
+  </a>
+  <div class="trust-row">
+    <span>🏥 医師監修</span>
+    <span>📱 LINE毎週フォロー</span>
+    <span>👥 参加者230名+実績</span>
+  </div>
+</div>
+
+<!-- ⑪ モニター特典 -->
+<div class="slide-wrap">
+  <img src="images/img_84.jpg" alt="期間限定 無料モニター特典の全貌">
+</div>
+
+<!-- ⑫ 費用内訳 -->
+<div class="slide-wrap">
+  <img src="images/img_90.jpg" alt="費用内訳 あなたが支払うのは薬代のみ">
+</div>
+
+<!-- ⑬ 12ヶ月ロードマップ -->
+<div class="slide-wrap">
+  <img src="images/img_96.jpg" alt="12ヶ月改善ロードマップ">
+</div>
+
+<!-- ⑭ サポート内容 -->
+<div class="slide-wrap">
+  <img src="images/img_100.jpg" alt="モニター期間中のサポート内容（全て無料）">
+</div>
+
+<!-- ⑮ 実績データ -->
+<div class="slide-wrap">
+  <img src="images/img_277.jpg" alt="参加者の実績データ">
+</div>
+
+<!-- ⑯ 参加者の声 -->
+<div class="slide-wrap">
+  <img src="images/img_282.jpg" alt="参加者の声">
+</div>
+
+<!-- Before/After ① -->
+<div class="slide-wrap">
+  <img src="images/img_311.jpg" alt="見た目の印象が自信に変わる Before After">
+</div>
+
+<!-- Before/After ② -->
+<div class="slide-wrap">
+  <img src="images/img_316.jpg" alt="確かな変化が自信に変わる Before After">
+</div>
+
+<!-- CTA #4 (Social Proof後) -->
+<div class="cta-block">
+  <div class="cta-scarcity">
+    <div class="dot"></div>
+    93%が毛髪改善を実感 ／ 先着<strong style="color:#FFD700;margin:0 3px">5名様</strong>限定
+  </div>
+  <p>あなたも今日から始めることができます</p>
+  <div class="price">¥14,000<small>/月</small></div>
+  <a href="#apply" class="btn-primary">
+    📅 無料カウンセリングを予約する →
+    <span class="btn-sub">簡単30秒・無理な勧誘なし・完全予約制</span>
+  </a>
+</div>
+
+<!-- ⑰ 安全性と副作用 -->
+<div class="slide-wrap">
+  <img src="images/img_286.jpg" alt="安全性と副作用について">
+</div>
+
+<!-- ⑱ FAQ -->
+<div class="slide-wrap">
+  <img src="images/img_290.jpg" alt="よくある不安 全てデータで答えます">
+</div>
+
+<!-- ⑲ 1年後のあなたへ -->
+<div class="slide-wrap">
+  <img src="images/img_295.jpg" alt="1年後のあなたへ">
+</div>
+
+<!-- ⑳ プロフィール -->
+<div class="slide-wrap">
+  <img src="images/img_375.jpg" alt="前田 尚輝 トレーナープロフィール">
+</div>
+
+<!-- ㉑ 参加条件 -->
+<div class="slide-wrap" id="apply">
+  <img src="images/img_301.jpg" alt="モニター参加条件・選考基準">
+</div>
+
+<!-- ㉒ チェックリスト -->
+<div class="slide-wrap">
+  <img src="images/img_306.jpg" alt="参加前の同意確認チェックリスト">
+</div>
+
+<!-- FINAL CTA -->
+<div class="cta-block" style="padding:60px 20px;background:linear-gradient(135deg,#080604,#120e02)">
+  <div class="cta-scarcity" style="font-size:15px;padding:10px 22px">
+    <div class="dot"></div>
+    <div class="dot" style="animation-delay:.3s"></div>
+    <div class="dot" style="animation-delay:.6s"></div>
+    先着<strong style="color:#FFD700;font-size:20px;margin:0 4px">5名様</strong>限定 ／ 残り<strong style="color:#FFD700;font-size:20px" id="final-slots">2</strong>枠
+  </div>
+  <div style="font-size:18px;font-weight:700;margin-bottom:6px">まずは<span style="color:var(--gold)">無料カウンセリング</span>へ</div>
+  <p style="font-size:14px;color:#aaa;margin-bottom:20px">
+    あなたに最適な改善プランをご提案します。<br>
+    薬代¥14,000/月のみで、フルサポートのREBORNをお試しください。
+  </p>
+  <div class="price">
+    <span class="before">通常 ¥33,000/月</span>
+    ¥14,000<small>/月</small>
+  </div>
+  <a href="#" class="btn-primary" style="font-size:20px;padding:22px 48px">
+    📅 無料カウンセリングを予約する →
+    <span class="btn-sub">簡単30秒で予約完了・無理な勧誘なし・完全予約制</span>
+  </a>
+  <div class="trust-row" style="margin-top:18px">
+    <span>💻 オンライン相談可能</span>
+    <span>🛡 全額返金保証※条件あり</span>
+    <span>🚫 無理な勧誘なし</span>
+    <span>🔒 個人情報保護</span>
+  </div>
+  <p style="margin-top:24px;font-size:11px;color:#444">
+    ©REBORN｜前田 尚輝｜Founder & Head Trainer<br>
+    本プログラムは医師監修のもと提供されます。効果には個人差があります。
+  </p>
+</div>
+
+<script>
+// カウントダウン
+function tick(){
+  const now=new Date(),end=new Date(now);
+  end.setHours(23,59,59,0);
+  const d=end-now;
+  const h=String(Math.floor(d/3600000)).padStart(2,'0');
+  const m=String(Math.floor(d%3600000/60000)).padStart(2,'0');
+  const s=String(Math.floor(d%60000/1000)).padStart(2,'0');
+  const str=`⏱ ${h}:${m}:${s}`;
+  document.getElementById('t-cd').textContent=str;
+  document.getElementById('s-cd').textContent=str;
+}
+setInterval(tick,1000);tick();
+
+// 枠数
+const n=Math.random()<.4?2:3;
+['s-slots','hero-slots','final-slots'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)el.textContent=n;
+});
+</script>
+</body>
+</html>
